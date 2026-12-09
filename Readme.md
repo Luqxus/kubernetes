@@ -62,6 +62,14 @@ kubectl create namespace demo # Use shorthand ns for namespace
 # "pod", "pods" and "po" all work. Add -n <namespace> for another namespace, or -A for all.
 kubectl get pod
 
+# get mode info on pod
+kubectl get pod nginx -o wide
+
+# Show detailed info about one resource: its spec, current status, conditions and,
+# at the bottom, recent Events (scheduling, image pulls, probe failures, restarts).
+# The first place to look when a pod won't start. For the app's own output, use `kubectl logs`.
+kubectl describe RESOURCE RESOURCE_NAME   # e.g. kubectl describe pod web-7d4b9c
+
 
 # Create a new resource. Fails if it already exists (unlike apply).
 # Use it with a file (-f) or a subcommand, e.g.:
@@ -77,12 +85,6 @@ kubectl apply -f filename.yml
 
 # Create pod inside a specific namespace
 kubectl apply -f filename.yml -n NAMESPACE
-
-# Show detailed info about one resource: its spec, current status, conditions and,
-# at the bottom, recent Events (scheduling, image pulls, probe failures, restarts).
-# The first place to look when a pod won't start. For the app's own output, use `kubectl logs`.
-kubectl describe RESOURCE RESOURCE_NAME   # e.g. kubectl describe pod web-7d4b9c
-
 # Delete pod by filename
 kubectl delete -f filename.yml
 

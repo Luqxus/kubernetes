@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+  labels:
+    env: dev
+  annotations:
+    description: "Practice namespace for learning kubernetes"
+    owner: "platform-team"
